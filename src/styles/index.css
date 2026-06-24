@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, Aptos, 'Segoe UI', sans-serif;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+:root.dark { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 70% 12%, rgba(229, 169, 61, .08), transparent 25rem),
+    #faf9f6;
+  color: #101216;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 70% 12%, rgba(229, 169, 61, .08), transparent 25rem),
+    #0b0c0f;
+  color: #f8fafc;
+}
+
+::selection { background: #e5a93d; color: #0b0c0f; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0b0c0f; }
+::-webkit-scrollbar-thumb { background: #3c3221; border-radius: 999px; }
+
+@layer components {
+  .glass-card {
+    @apply rounded-[2rem] border border-black/[.06] bg-white/65 shadow-[0_20px_80px_rgba(15,23,42,.06)] backdrop-blur-xl transition duration-300 dark:border-white/[.07] dark:bg-white/[.035] dark:shadow-[0_24px_100px_rgba(0,0,0,.25)];
+  }
+
+  .section-shell {
+    @apply border-t border-black/[.07] py-20 dark:border-white/[.07] sm:py-24;
+    scroll-margin-top: 5rem;
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[.22em] text-accent;
+  }
+
+  .nav-link {
+    @apply relative py-2 text-sm font-semibold text-slate-500 transition hover:text-slate-950 dark:text-white/45 dark:hover:text-white;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform;
+  }
+
+  .nav-link:hover::after { @apply scale-x-100; }
+
+  .icon-button {
+    @apply inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-black/[.07] bg-white/60 text-lg text-slate-700 transition hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent dark:border-white/[.08] dark:bg-white/[.04] dark:text-white/70;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-extrabold text-ink shadow-glow transition hover:-translate-y-0.5 hover:bg-[#f0b84f] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 dark:ring-offset-ink;
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-black/10 px-5 py-3 text-sm font-extrabold text-slate-800 transition hover:-translate-y-0.5 hover:border-accent hover:text-accent dark:border-white/10 dark:text-white/75;
+  }
+
+  .profile-line {
+    @apply flex items-center gap-3 text-slate-600 transition hover:text-accent dark:text-white/50;
+  }
+
+  .profile-line svg { @apply shrink-0 text-accent; }
+
+  .hero-orb {
+    @apply pointer-events-none absolute rounded-full blur-[100px];
+  }
+
+  .project-card {
+    @apply overflow-hidden rounded-[1.75rem] border border-black/[.06] bg-white/70 transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-glow dark:border-white/[.07] dark:bg-white/[.035];
+  }
+
+  .tech-pill {
+    @apply rounded-full border border-black/[.06] bg-black/[.025] px-2.5 py-1 font-mono text-[10px] text-slate-500 dark:border-white/[.07] dark:bg-white/[.04] dark:text-white/40;
+  }
+
+  .form-label {
+    @apply block text-sm font-bold text-slate-700 dark:text-white/65;
+  }
+
+  .form-input {
+    @apply mt-2 w-full rounded-xl border border-black/[.07] bg-black/[.025] px-4 py-3.5 text-sm font-normal text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-accent/70 focus:ring-2 focus:ring-accent/10 dark:border-white/[.08] dark:bg-white/[.035] dark:text-white dark:placeholder:text-white/25;
+  }
+
+  .contact-social {
+    @apply grid h-11 w-11 place-items-center rounded-full border border-black/20 text-lg transition hover:-translate-y-1 hover:bg-black hover:text-white;
+  }
+}
+
+.contribution-0 { background: rgba(128, 128, 128, .09); }
+.contribution-1 { background: rgba(229, 169, 61, .25); }
+.contribution-2 { background: rgba(229, 169, 61, .45); }
+.contribution-3 { background: rgba(229, 169, 61, .7); }
+.contribution-4 { background: #e5a93d; box-shadow: 0 0 14px rgba(229, 169, 61, .25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
